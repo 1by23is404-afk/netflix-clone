@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Watch Trailer</title>
+    <style>
+      :root {
+        --bg: #0b0d15;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --accent: #e50914;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: radial-gradient(circle at 50% -10%, #1f2937 0%, #0b0d15 45%, #06070c 100%);
+        color: var(--text);
+        font-family: Inter, Arial, sans-serif;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.9rem 1.25rem;
+        background: rgba(5, 6, 12, 0.85);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(8px);
+      }
+
+      .brand {
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 1.5rem;
+        letter-spacing: 0.8px;
+        font-weight: 800;
+      }
+
+      .topbar a.back-link {
+        color: #e5e7eb;
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+
+      .wrap {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 1.25rem;
+      }
+
+      .player {
+        background: #000;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      }
+
+      .player iframe,
+      .player img {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border: 0;
+        display: block;
+        object-fit: cover;
+      }
+
+      .meta {
+        margin-top: 1rem;
+        padding: 1.15rem;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: linear-gradient(180deg, rgba(18, 21, 33, 0.86) 0%, rgba(10, 12, 22, 0.92) 100%);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(1.6rem, 2.1vw, 2.3rem);
+      }
+
+      .sub {
+        margin: 0.55rem 0 0.9rem;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin-bottom: 0.9rem;
+      }
+
+      .chip {
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 999px;
+        padding: 0.28rem 0.6rem;
+        font-size: 0.76rem;
+        color: #e5e7eb;
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .overview {
+        line-height: 1.7;
+        color: #e6e7eb;
+        margin: 0 0 1rem;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 1.2rem;
+      }
+
+      .info-card {
+        padding: 0.85rem;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .label {
+        font-weight: 700;
+        margin-bottom: 0.4rem;
+      }
+
+      .value {
+        color: #d1d5db;
+        line-height: 1.55;
+      }
+
+      .fallback {
+        padding: 2rem;
+        text-align: center;
+        color: #d1d5db;
+      }
+
+      .fallback a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      @media (max-width: 760px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html">NETFLIX</a>
+      <a class="back-link" href="index.html">Back to Browse</a>
+    </header>
+    <main class="wrap" id="watch-root"><p>Loading trailer and movie details...</p></main>
+    <script src="watch.js"></script>
+  </body>
+</html>

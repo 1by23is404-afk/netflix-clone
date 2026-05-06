@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Netflix Clone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <video
+        class="hero-video"
+        src="YTDown_YouTube_YOU-RE-NOT-READY-NEXT-ON-NETFLIX-2025_Media_l3awNa95Aw8_002_720p.mp4"
+        autoplay
+        muted
+        loop
+        playsinline
+      ></video>
+      <div class="hero-overlay"></div>
+      <nav class="top-nav">
+        <h1 class="logo">NETFLIX</h1>
+        <div class="nav-links">
+          <a href="#" class="active" data-view="home">Home</a>
+          <a href="#" data-view="tv">TV Shows</a>
+          <a href="#" data-view="movies">Movies</a>
+          <a href="#" data-view="my-list">My List</a>
+        </div>
+        <button id="auth-btn" class="cta-btn">Sign In</button>
+      </nav>
+      <div class="hero-content">
+        <h2>Unlimited movies, TV shows and more.</h2>
+        <p>Watch anywhere. Cancel anytime.</p>
+      </div>
+    </header>
+
+    <main class="content-wrap">
+      <section class="movies-section">
+        <div class="section-head">
+          <h3>Top Trending</h3>
+          <p id="status-trending">Loading movies...</p>
+        </div>
+        <div id="trending-grid" class="movie-grid top-trending-grid"></div>
+      </section>
+
+      <section class="movies-section">
+        <div class="section-head">
+          <h3>New Releases</h3>
+          <p id="status-new">Loading movies...</p>
+        </div>
+        <div id="new-grid" class="movie-grid"></div>
+      </section>
+
+      <section class="movies-section">
+        <div class="section-head">
+          <h3>Movie Types</h3>
+          <p id="status-types">Loading categories...</p>
+        </div>
+        <div id="types-wrap" class="types-wrap"></div>
+      </section>
+    </main>
+
+    <div id="movie-modal" class="movie-modal" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal="true"></div>
+      <section class="modal-panel" role="dialog" aria-modal="true" aria-label="Movie details">
+        <button id="close-modal-btn" class="close-modal-btn" type="button" aria-label="Close details">×</button>
+        <div id="modal-content" class="details-content">
+          <p class="empty-state">Loading details...</p>
+        </div>
+      </section>
+    </div>
+
+    <div id="auth-modal" class="auth-modal" aria-hidden="true">
+      <div class="modal-backdrop" data-close-auth="true"></div>
+      <section class="auth-panel" role="dialog" aria-modal="true" aria-label="Authentication">
+        <button id="close-auth-btn" class="close-modal-btn" type="button" aria-label="Close auth">×</button>
+        <div class="auth-art" aria-hidden="true">
+          <span class="auth-strip strip-one"></span>
+          <span class="auth-strip strip-two"></span>
+          <span class="auth-strip strip-three"></span>
+          <span class="auth-strip strip-four"></span>
+          <strong>NETFLIX</strong>
+        </div>
+        <div class="auth-content">
+          <div class="auth-topline">
+            <span id="auth-prompt">New to Netflix?</span>
+            <button id="switch-auth-mode" class="auth-switch" type="button">Sign up</button>
+          </div>
+          <h3 id="auth-title">Sign in</h3>
+          <p id="auth-message" class="meta"></p>
+          <form id="login-form" class="auth-form">
+            <input id="login-email" type="email" placeholder="Email or Phone No" required />
+            <input id="login-password" type="password" placeholder="Password" required />
+            <button type="submit" class="play-btn auth-submit">Continue</button>
+            <label class="auth-check">
+              <input type="checkbox" checked />
+              <span>Remember me</span>
+            </label>
+          </form>
+          <form id="signup-form" class="auth-form hidden">
+            <div class="auth-name-row">
+              <input id="signup-name" type="text" placeholder="First Name" required />
+              <input id="signup-last-name" type="text" placeholder="Last Name" />
+            </div>
+            <input id="signup-email" type="email" placeholder="Email or Phone No" required />
+            <input id="signup-password" type="password" placeholder="Create New Password" required />
+            <button type="submit" class="play-btn auth-submit">Continue</button>
+            <label class="auth-check">
+              <input type="checkbox" checked />
+              <span>Remember me</span>
+            </label>
+          </form>
+          <div class="auth-divider"><span>Or</span></div>
+          <button class="auth-social" type="button">Facebook</button>
+          <p class="auth-small">
+            This page is protected by Google reCAPTCHA to ensure you're not a bot.
+            <a href="#">Learn more.</a>
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
